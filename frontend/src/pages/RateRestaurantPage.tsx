@@ -5,7 +5,7 @@ import { Star, Send, ChevronLeft, Smile, Check, Camera, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Progress } from '@/components/ui/progress';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import { useRestaurant } from '@/hooks/useData';
 import { cn } from '@/lib/utils';
@@ -89,7 +89,7 @@ const RateRestaurantPage = () => {
     if (isSubmitted) {
         return (
             <div className="min-h-screen bg-background">
-                <Header />
+
                 <main className="pt-20 pb-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
                     <motion.div
                         initial={{ scale: 0.8, opacity: 0 }}
@@ -133,7 +133,7 @@ const RateRestaurantPage = () => {
 
     return (
         <div className="min-h-screen bg-background">
-            <Header />
+
 
             <main className="pt-20 pb-16">
                 {/* Progress Bar */}

@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Separator } from '@/components/ui/separator';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import { useRestaurant } from '@/hooks/useData';
 import { cn } from '@/lib/utils';
@@ -109,7 +109,7 @@ const PaymentPage = () => {
     if (isSuccess) {
         return (
             <div className="min-h-screen bg-background">
-                <Header />
+
                 <main className="pt-20 pb-16 flex items-center justify-center min-h-[calc(100vh-200px)]">
                     <motion.div
                         initial={{ scale: 0.8, opacity: 0 }}
@@ -157,7 +157,7 @@ const PaymentPage = () => {
 
     return (
         <div className="min-h-screen bg-background">
-            <Header />
+
 
             <main className="pt-20 pb-16">
                 <div className="container mx-auto px-4 py-8">

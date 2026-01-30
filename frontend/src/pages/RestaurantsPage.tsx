@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SearchFilters from '@/components/SearchFilters';
 import RestaurantCard from '@/components/RestaurantCard';
@@ -22,7 +21,6 @@ const RestaurantsPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
 
       <main className="pt-28 pb-20">
         <div className="container mx-auto px-4">

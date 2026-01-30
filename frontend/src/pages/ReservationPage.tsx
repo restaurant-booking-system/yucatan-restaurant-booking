@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import TableMap from '@/components/TableMap';
 import TimeSlotPicker from '@/components/TimeSlotPicker';
@@ -75,7 +75,7 @@ const ReservationPage = () => {
   if (!isLoading && !isAuthenticated) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+
         <main className="pt-28 pb-20">
           <div className="container mx-auto px-4 max-w-lg">
             <motion.div
@@ -227,7 +227,7 @@ const ReservationPage = () => {
   if (isConfirmed) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+
         <main className="pt-28 pb-20">
           <div className="container mx-auto px-4 max-w-2xl">
             <motion.div
@@ -296,7 +296,7 @@ const ReservationPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+
 
       <main className="pt-28 pb-20">
         <div className="container mx-auto px-4 max-w-4xl">

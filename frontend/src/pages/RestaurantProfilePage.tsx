@@ -5,7 +5,7 @@ import { Star, ChevronLeft, Heart, Users, Calendar, Clock, ArrowRight } from 'lu
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import PhotoGallery from '@/components/restaurant/PhotoGallery';
 import RestaurantInfo from '@/components/restaurant/RestaurantInfo';
@@ -25,7 +25,7 @@ const RestaurantProfilePage = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
-        <Header />
+
         <div className="pt-28 flex items-center justify-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
         </div>
@@ -66,7 +66,7 @@ const RestaurantProfilePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+
 
       {/* Hero Section with Gallery */}
       <section className="pt-20">

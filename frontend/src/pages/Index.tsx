@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Utensils, MapPin, Calendar, ChevronRight, Tag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from '@/components/HeroSection';
 import FeaturedSection from '@/components/FeaturedSection';
@@ -30,7 +29,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
 
       {/* Hero Section - New Premium Version */}
       <HeroSection onSearch={handleSearch} />
@@ -115,7 +113,7 @@ const Index = () => {
       )}
 
       {/* Offers Section */}
-      <section className="py-20 bg-gradient-to-br from-accent to-accent/80">
+      <section className="py-20 gold-fade">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -125,15 +123,15 @@ const Index = () => {
           >
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <Tag className="h-5 w-5 text-secondary" />
-                <span className="text-secondary font-semibold">Ofertas Especiales</span>
+                <Tag className="h-5 w-5 text-gold-orange-foreground" />
+                <span className="text-gold-orange-foreground font-semibold">Ofertas Especiales</span>
               </div>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground">
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-gold-orange-foreground">
                 Promociones Activas
               </h2>
             </div>
             <Link to="/ofertas" className="mt-4 md:mt-0">
-              <Button variant="outline">
+              <Button variant="outline" className="border-primary-foreground/20 hover:bg-black/10 text-gold-orange-foreground">
                 Ver todas
                 <ChevronRight className="h-4 w-4 ml-2" />
               </Button>

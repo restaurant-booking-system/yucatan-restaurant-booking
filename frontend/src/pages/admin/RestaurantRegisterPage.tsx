@@ -24,7 +24,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import AddressAutocomplete from '@/components/AddressAutocomplete';
 import ImageUpload from '@/components/ImageUpload';
@@ -317,7 +317,7 @@ const RestaurantRegisterPage = () => {
 
     return (
         <div className="min-h-screen bg-background">
-            <Header />
+
 
             <main className="pt-28 pb-20">
                 <div className="container mx-auto px-4 max-w-2xl">

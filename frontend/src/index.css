@@ -6,35 +6,44 @@
 
 @layer base {
   :root {
-    /* Paleta Yucateca - Restaurantes Mérida */
-    --background: 35 30% 95%; /* Arena claro */
-    --foreground: 0 0% 18%; /* Gris oscuro */
+    /* Paleta Yucateca - Restaurantes Mérida (YouTube Music Dark Theme) */
+    --background: 0 0% 3%;
+    /* Rich Black/Charcoal */
+    --foreground: 0 0% 98%;
+    /* White Text */
 
-    --card: 35 25% 98%;
-    --card-foreground: 0 0% 18%;
+    --card: 0 0% 10%;
+    /* Dark Gray Card */
+    --card-foreground: 0 0% 98%;
 
-    --popover: 35 25% 98%;
-    --popover-foreground: 0 0% 18%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
 
-    /* Verde Jade - Confianza y elegancia */
-    --primary: 168 59% 30%;
-    --primary-foreground: 35 30% 98%;
+    /* Verde Jade - Confianza y elegancia (Dark Green) */
+    --primary: 168 80% 15%;
+    /* Much darker, rich emerald */
+    --primary-foreground: 168 30% 95%;
 
     /* Terracota - Calidez yucateca */
-    --secondary: 16 56% 50%;
-    --secondary-foreground: 35 30% 98%;
+    --secondary: 16 65% 60%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 35 20% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 168 30% 12%;
+    --muted-foreground: 168 20% 60%;
 
     /* Acento terracota suave */
-    --accent: 16 40% 92%;
-    --accent-foreground: 16 56% 35%;
+    --accent: 168 40% 20%;
+    --accent-foreground: 35 30% 95%;
+
+    /* Gold/Orange for Offers Section */
+    --gold-orange: 35 90% 50%;
+    /* Vibrant Orange/Gold */
+    --gold-orange-foreground: 0 0% 10%;
 
     /* Estados */
     --success: 122 39% 49%;
     --success-foreground: 0 0% 100%;
-    
+
     --warning: 45 100% 51%;
     --warning-foreground: 0 0% 18%;
 
@@ -45,11 +54,11 @@
     --mesa-disponible: 122 39% 49%;
     --mesa-ocupada: 4 74% 55%;
     --mesa-pendiente: 45 100% 51%;
-    --mesa-reservada: 168 59% 30%;
+    --mesa-reservada: 168 60% 45%;
 
-    --border: 35 20% 85%;
-    --input: 35 20% 88%;
-    --ring: 168 59% 30%;
+    --border: 168 30% 25%;
+    --input: 168 30% 25%;
+    --ring: 168 60% 45%;
 
     --radius: 0.75rem;
 
@@ -64,11 +73,13 @@
     --sidebar-ring: 16 56% 50%;
 
     /* Gradientes */
-    --gradient-hero: linear-gradient(135deg, hsl(168 59% 30%) 0%, hsl(168 45% 40%) 100%);
-    --gradient-terracota: linear-gradient(135deg, hsl(16 56% 50%) 0%, hsl(16 45% 60%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(35 25% 100%) 0%, hsl(35 20% 96%) 100%);
+    /* Gradientes */
+    --gradient-hero: linear-gradient(180deg, hsl(168 70% 12%) 0%, hsl(168 60% 5%) 100%);
+    /* Faded Dark Green */
+    --gradient-terracota: linear-gradient(135deg, hsl(16 65% 60%) 0%, hsl(16 55% 50%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 10%) 0%, hsl(0 0% 6%) 100%);
     --gradient-overlay: linear-gradient(180deg, transparent 0%, hsla(0 0% 0% / 0.6) 100%);
-    
+
     /* Sombras elegantes */
     --shadow-soft: 0 4px 20px -4px hsla(0 0% 0% / 0.1);
     --shadow-card: 0 8px 30px -8px hsla(0 0% 0% / 0.12);
@@ -125,13 +136,19 @@
     font-family: 'Inter', sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Playfair Display', serif;
     @apply font-semibold tracking-tight;
   }
 }
 
 @layer components {
+
   /* Botones hero */
   .btn-hero {
     @apply bg-primary text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg;
@@ -216,6 +233,7 @@
       opacity: 0;
       transform: translateY(20px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -223,9 +241,12 @@
   }
 
   @keyframes pulse-soft {
-    0%, 100% {
+
+    0%,
+    100% {
       opacity: 1;
     }
+
     50% {
       opacity: 0.7;
     }
@@ -237,6 +258,14 @@
 
   .animate-pulse-soft {
     animation: pulse-soft 2s ease-in-out infinite;
+
+    .footer-fade {
+      background: linear-gradient(180deg, hsl(0 0% 3%) 0%, hsl(168 80% 10%) 100%);
+    }
+
+    .gold-fade {
+      background: linear-gradient(180deg, hsl(35 90% 45%) 0%, hsl(35 100% 10%) 100%);
+    }
   }
 
   /* Glassmorphism suave */

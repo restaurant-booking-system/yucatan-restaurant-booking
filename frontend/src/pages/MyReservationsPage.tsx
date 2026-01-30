@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import StatusBadge from '@/components/reservation/StatusBadge';
 import RatingModal from '@/components/rating/RatingModal';
@@ -211,7 +211,7 @@ const MyReservationsPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+
 
       <main className="pt-28 pb-20">
         <div className="container mx-auto px-4">

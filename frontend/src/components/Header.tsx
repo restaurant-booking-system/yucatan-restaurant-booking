@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, User, Calendar, Search, LogOut, Settings, Heart } from 'lucide-react';
@@ -12,6 +12,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/contexts/AuthContext';
 
+import GooeyNav from '@/components/ui/gooey-nav';
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
@@ -24,11 +26,17 @@ const Header = () => {
     navigate('/');
   };
 
+  const navItems = [
+    { label: 'Restaurantes', href: '/restaurantes' },
+    { label: 'Ofertas', href: '/ofertas' },
+    { label: 'Mis Reservas', href: '/mis-reservas' },
+  ];
+
   return (
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isHome ? 'bg-transparent' : 'bg-card/95 backdrop-blur-md shadow-soft'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isHome ? 'bg-transparent' : 'bg-card/95 shadow-soft'
         }`}
     >
       <div className="container mx-auto px-4">
@@ -44,29 +52,9 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            <Link
-              to="/restaurantes"
-              className={`font-medium transition-colors hover:text-primary ${isHome ? 'text-card/90 hover:text-card' : 'text-foreground'
-                }`}
-            >
-              Restaurantes
-            </Link>
-            <Link
-              to="/ofertas"
-              className={`font-medium transition-colors hover:text-primary ${isHome ? 'text-card/90 hover:text-card' : 'text-foreground'
-                }`}
-            >
-              Ofertas
-            </Link>
-            <Link
-              to="/mis-reservas"
-              className={`font-medium transition-colors hover:text-primary ${isHome ? 'text-card/90 hover:text-card' : 'text-foreground'
-                }`}
-            >
-              Mis Reservas
-            </Link>
-          </nav>
+          <div className="hidden md:flex items-center justify-center flex-1" style={{ '--gooey-nav-color': isHome ? 'white' : '#374151' } as React.CSSProperties}>
+            <GooeyNav items={navItems} />
+          </div>
 
           {/* Actions */}
           <div className="hidden md:flex items-center gap-4">

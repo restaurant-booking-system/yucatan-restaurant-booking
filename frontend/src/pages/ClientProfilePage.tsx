@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   User, Mail, Phone, MapPin, Bell, Heart, Star,
   ChevronRight, Settings, LogOut, Camera, Shield,
@@ -13,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import Header from '@/components/Header';
+
 import Footer from '@/components/Footer';
 import { useRestaurants } from '@/hooks/useData';
 import { useAuth } from '@/contexts/AuthContext';
@@ -84,7 +85,7 @@ const ClientProfilePage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+
 
       <main className="pt-20 pb-16">
         {/* Hero Section */}

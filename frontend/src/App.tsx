@@ -7,22 +7,22 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { RestaurantAuthProvider } from "@/contexts/RestaurantAuthContext";
 import { StaffAuthProvider } from "@/contexts/StaffAuthContext";
 
-// Client Pages
+// Components
+import Header from "./components/Header";
+
+// Pages
 import Index from "./pages/Index";
+import ClientLoginPage from "./pages/ClientLoginPage";
 import RestaurantsPage from "./pages/RestaurantsPage";
+import OffersPage from "./pages/OffersPage";
 import RestaurantProfilePage from "./pages/RestaurantProfilePage";
 import ReservationPage from "./pages/ReservationPage";
+import PaymentPage from "./pages/PaymentPage";
 import MyReservationsPage from "./pages/MyReservationsPage";
 import ClientProfilePage from "./pages/ClientProfilePage";
 import RateRestaurantPage from "./pages/RateRestaurantPage";
-import PaymentPage from "./pages/PaymentPage";
-import ClientLoginPage from "./pages/ClientLoginPage";
-import OffersPage from "./pages/OffersPage";
-import NotFound from "./pages/NotFound";
-
-// Admin Pages
-import RestaurantLoginPage from "./pages/admin/RestaurantLoginPage";
 import RestaurantRegisterPage from "./pages/admin/RestaurantRegisterPage";
+import RestaurantLoginPage from "./pages/admin/RestaurantLoginPage";
 import RestaurantDashboard from "./pages/admin/RestaurantDashboard";
 import ReservationsManagementPage from "./pages/admin/ReservationsManagementPage";
 import TableMapOperativePage from "./pages/admin/TableMapOperativePage";
@@ -34,22 +34,13 @@ import ReviewsPage from "./pages/admin/ReviewsPage";
 import ReportsPage from "./pages/admin/ReportsPage";
 import AISuggestionsPage from "./pages/admin/AISuggestionsPage";
 import RestaurantSettingsPage from "./pages/admin/RestaurantSettingsPage";
-
-// Staff Pages
 import StaffLoginPage from "./pages/staff/StaffLoginPage";
 import StaffReservationsPage from "./pages/staff/StaffReservationsPage";
 import StaffTablesPage from "./pages/staff/StaffTablesPage";
+import NotFound from "./pages/NotFound";
 
-// Configure QueryClient with sensible defaults for scalability
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 1000 * 60 * 5, // 5 minutes
-      retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
+// Create a client
+const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -60,6 +51,7 @@ const App = () => (
             <Toaster />
             <Sonner />
             <BrowserRouter>
+              <Header />
               <Routes>
                 {/* Client Routes */}
                 <Route path="/" element={<Index />} />
